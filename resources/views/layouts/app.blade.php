@@ -120,7 +120,12 @@
                                 class="nav-label">Dashboard</span> </a>
                     </li>
 
-                    <li class="{{ Request::is(['category/*', 'city/*']) ? 'active' : '' }}">
+                    <li class="{{ Request::is('plaza/*') ? 'active' : '' }}">
+                        <a href="{{ route('plaza.index') }}"><i class="fa fa-building"></i> <span
+                                class="nav-label">Plaza Management</span> </a>
+                    </li>
+
+                    <li class="{{ Request::is(['category/*', 'city/*', 'company/*', 'product/*', 'product-variant/*', 'product-variant-color/*']) ? 'active' : '' }}">
                         <a href="#"><i class="fa fa-cogs"></i> <span class="nav-label">Configuration</span><span
                                 class="fa arrow"></span></a>
                         <ul class="nav nav-second-level collapse">
@@ -129,6 +134,18 @@
                             </li>
                             <li class="{{ Request::is('city/*') ? 'active' : '' }}">
                                 <a href="{{ route('city.index') }}">City</a>
+                            </li>
+                            <li class="{{ Request::is('company/*') ? 'active' : '' }}">
+                                <a href="{{ route('company.index') }}">Company</a>
+                            </li>
+                            <li class="{{ Request::is('product/*') ? 'active' : '' }}">
+                                <a href="{{ route('product.index') }}">Product</a>
+                            </li>
+                            <li class="{{ Request::is('product-variant/*') ? 'active' : '' }}">
+                                <a href="{{ route('product_variant.index') }}">Product Variant</a>
+                            </li>
+                            <li class="{{ Request::is('product-variant-color/*') ? 'active' : '' }}">
+                                <a href="{{ route('product_variant_color.index') }}">Variant Color</a>
                             </li>
                         </ul>
                     </li>
